@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Calculate me! - A calculator made my me</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link href="utils.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <header>
+    <h1 class="text-center">Welcome to Calculate me!</h1>
+
+  </header>
+  <Table>
+
+
+    <tbody>
+      <tr>
+        <td colspan="4">
+          <input id="screen">
+        </td>
+      </tr>
+      <tr>
+        <td onclick="clr()">AC</td>
+        <td onclick="insert('%')">%</td>
+      <td onclick="delChar()">
+  <span class="material-symbols-outlined"> backspace </span>
+</td>
+        <td onclick="insert('/')">/</td>
+      </tr>
+      <tr>
+        <td onclick="insert(7)">7</td>
+        <td onclick="insert(8)">8</td>
+        <td onclick="insert(9)">9</td>
+        <td onclick="insert('*')">x</td>
+      </tr>
+      <tr>
+        <td onclick="insert(4)">4</td>
+        <td onclick="insert(5)">5</td>
+        <td onclick="insert(6)">6</td>
+        <td onclick="insert('-')">-</td>
+      </tr>
+      <tr>
+        <td onclick="insert(1)">1</td>
+        <td onclick="insert(2)">2</td>
+        <td onclick="insert(3)">3</td>
+        <td onclick="insert('+')">+</td>
+      </tr>
+      <tr>
+        <td onclick="insert('00')">00</td>
+        <td onclick="insert(0)">0</td>
+        <td onclick="insert('.')">.</td>
+        <td onclick="calcu()">=</td>
+      </tr>
+    </tbody>
+
+  </Table>
+  <div class="btn">
+
+      <button class="more-btn" onclick="toggleFunctions()">More Functions</button>
+  </div>
+
+
+  <div id="hidden" style="display: none;">
+    <table>
+      <tbody>
+        <tr>
+          <td onclick="insert('sin(')">sin</td>
+          <td onclick="insert('rad')">rad</td>
+          <td onclick="insert('deg')">deg</td>
+          <td onclick="insert('cos(')">cos</td>
+        </tr>
+        <tr>
+          <td onclick="insert('tan(')">tan</td>
+          <td onclick="insert('inv')">inv</td>
+          <td onclick="insert('log(')">log</td>
+          <td onclick="insert('ln(')">ln</td>
+        </tr>
+        <tr>
+          <td onclick="insert('!')">!</td>
+          <td onclick="insert('pi')">π</td>
+          <td onclick="insert('e')">e</td>
+          <td onclick="insert('^')">^</td>
+        </tr>
+        <tr>
+          <td onclick="insert('sqrt(')">√</td>
+          <td onclick="insert('(')">(</td>
+          <td onclick="insert(')')">)</td>
+          <td onclick="insert('000')">000</td>
+        </tr>
+      </tbody>
+    </table>
+    
+  </div>
+  <h2>
+    Created by Tech Alpha
+  </h2>
+
+
+
+ <script>
+    function insert(num) {
+      document.getElementById("screen").value += num;
+    }
+
+    function clr() {
+      document.getElementById("screen").value = "";
+    }
+
+    function delChar() {
+      let currentValue = document.getElementById("screen").value;
+      document.getElementById("screen").value = currentValue.slice(0, -1);
+    }
+
+    function calcu() {
+      let expression = document.getElementById("screen").value;
+      try {
+        let result = eval(expression);
+        document.getElementById("screen").value = result;
+      } catch (error) {
+        document.getElementById("screen").value = "Error";
+      }
+    }
+
+    function toggleFunctions() {
+      var x = document.getElementById("hidden");
+      if (x.style.display === "none" || x.style.display === "") {
+        x.style.display = "block";
+      } else {
+        x.style.display = "none";
+      }
+    }
+  </script>
+
+
+
+
+
+</body>
+
+</html>
